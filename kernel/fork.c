@@ -97,8 +97,9 @@
 #include <linux/scs.h>
 #include <linux/devfreq_boost.h>
 #include <linux/cpu_event_boost.h>
-
+#include <linux/simple_lmk.h>
 #include <linux/pgtable.h>
+
 #include <asm/pgalloc.h>
 #include <linux/uaccess.h>
 #include <asm/mmu_context.h>
@@ -1178,6 +1179,7 @@ static inline void __mmput(struct mm_struct *mm)
 	}
 	if (mm->binfmt)
 		module_put(mm->binfmt->module);
+	simple_lmk_mm_freed(mm);
 	mmdrop(mm);
 }
 
